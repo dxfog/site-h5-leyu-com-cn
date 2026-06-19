@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼体育 · 信息卡片介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            background-color: #f4f1ed;
+            color: #2a2a2e;
+            line-height: 1.7;
+        }
+
+        /* 深色头图区 */
+        .hero {
+            background: linear-gradient(145deg, #0d1b2a 0%, #1b2d3f 100%);
+            color: #ecebe9;
+            padding: 4rem 2rem 3.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #f4f1ed;
+            border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 span {
+            font-weight: 600;
+            color: #f7c35c;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0.8rem auto 0.2rem;
+            font-size: 1.1rem;
+            opacity: 0.85;
+        }
+
+        .hero .tagline {
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding-top: 0.8rem;
+            margin-top: 0.4rem;
+            opacity: 0.65;
+        }
+
+        /* 正文区域 浅色背景 + 卡片集 */
+        .content-wrap {
+            max-width: 1100px;
+            margin: -1.2rem auto 0;
+            padding: 0 1.8rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 站点介绍段 —— 自然叙述 */
+        .intro-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.2rem 2.4rem;
+            margin-bottom: 2.4rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        }
+
+        .intro-section p {
+            font-size: 1.03rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .intro-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-section a {
+            color: #b8753a;
+            text-decoration: none;
+            border-bottom: 1px solid #e5c9ac;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .intro-section a:hover {
+            color: #7f5128;
+            border-bottom-color: #b8753a;
+        }
+
+        .intro-highlight {
+            background: #f7f3ec;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 400;
+        }
+
+        /* 三卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .card-item {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 1.8rem 1.9rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.25s, transform 0.2s;
+            border: 1px solid #eae6e0;
+        }
+
+        .card-item:hover {
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            transform: translateY(-3px);
+        }
+
+        .card-item h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            border-left: 4px solid #f7c35c;
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-item p {
+            font-size: 0.97rem;
+            color: #3d3d44;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-item .chip {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: #f0ebe4;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #4e4a44;
+        }
+
+        /* 自然链接段落 / 可信说明区 */
+        .trust-note {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 2.4rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #c9b39b;
+        }
+
+        .trust-note p {
+            margin-bottom: 1rem;
+        }
+
+        .trust-note a {
+            color: #b8753a;
+            text-decoration: none;
+            border-bottom: 1px solid #decbb8;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .trust-note a:hover {
+            color: #7f5128;
+            border-bottom-color: #b8753a;
+        }
+
+        .trust-note .link-sentence {
+            font-size: 1rem;
+            background: #f9f6f0;
+            padding: 0.8rem 1.4rem;
+            border-radius: 48px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* 小型 FAQ 摘要 */
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 2.4rem 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .faq-mini h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #282828;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            color: #424242;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item p {
+            margin-left: 0.2rem;
+            font-size: 0.96rem;
+            color: #4a4a4f;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0d7cd;
+            margin: 1rem 0;
+            opacity: 0.6;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 3rem 1.2rem 2.8rem;
+            }
+
+            .content-wrap {
+                padding: 0 1rem 2.2rem;
+            }
+
+            .intro-section,
+            .trust-note,
+            .faq-mini {
+                padding: 1.6rem 1.4rem;
+            }
+
+            .card-grid {
+                gap: 1.2rem;
+            }
+
+            .card-item {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .trust-note .link-sentence {
+                display: block;
+                text-align: center;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8b8379;
+            padding: 1rem 0 2.2rem;
+            border-top: 1px solid #dddad4;
+            margin-top: 0.8rem;
+        }
+
+        footer a {
+            color: #8b8379;
+            text-decoration: none;
+            border-bottom: 1px dotted #bbb1a5;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1><span>乐鱼</span>体育 · 运动视角</h1>
+        <p>信息、赛事、日常交汇处 —— 一个安静的站点介绍。</p>
+        <div class="tagline">关于这个站点 · 可信与说明</div>
+    </section>
+
+    <div class="content-wrap">
+
+        <!-- 介绍段落 —— 自然叙述 可信说明 -->
+        <div class="intro-section">
+            <p>
+                在体育内容的丰富图景里，总有一些站点试图以更周全的方式整理信息。<strong class="intro-highlight">乐鱼体育</strong> 
+                便是其中之一。它并非追求无所不包，而是倾向于将赛事资讯、运动科普与实用功能糅合在一起，
+                形成一个相对清晰的信息入口。如果你对某项运动或联赛抱有好奇，
+                或许可以在这里找到一些平实而不夸张的介绍。
+            </p>
+            <p>
+                作为一个长期维护的页面，它更注重信息的可读性和结构感。无论是赛季回顾，
+                还是日常训练的小贴士，内容都围绕“真实、有用”来组织。
+                你可以通过下方的卡片快速了解它的几个侧面，也可以直接前往
+                <a href="https://site-h5-leyu.com.cn">乐鱼体育</a> 浏览完整内容。
+            </p>
+        </div>
+
+        <!-- 三张用途卡片 —— 主视觉拆分 -->
+        <div class="card-grid">
+            <div class="card-item">
+                <h3>📋 赛事档案</h3>
+                <p>聚合多类运动的基础赛历、队伍与选手摘要。适合赛前快速浏览对阵背景，也适合赛后再查细节。</p>
+                <span class="chip">足球 · 篮球 · 网球</span>
+            </div>
+            <div class="card-item">
+                <h3>🧭 功能索引</h3>
+                <p>把常见操作整合为直观入口——比分、统计、视频集锦不再分散。页面设计偏向清楚直接，减少冗余点击。</p>
+                <span class="chip">实时数据 · 回放导航</span>
+            </div>
+            <div class="card-item">
+                <h3>📖 运动笔记</h3>
+                <p>面向爱好者与轻度参与者：规则图解、装备建议、训练基础。每篇都不长，但尽量提供实在信息。</p>
+                <span class="chip">入门 · 技巧 · 安全</span>
+            </div>
+        </div>
+
+        <!-- 适合人群 + 自然链接段落 / 可信说明 -->
+        <div class="trust-note">
+            <p>
+                <strong>谁可能会用上它？</strong> 不一定是资深分析师，更多是那些每周想看一两场球、
+                偶尔查规则、或者想帮孩子找运动启蒙资料的普通观众。
+                站点上并没有浮夸的承诺，只有持续整理的内容和稳定的结构。
+            </p>
+            <p>
+                如果你已经对某个运动方向感兴趣，不妨从 <a href="https://site-h5-leyu.com.cn">乐鱼体育</a> 
+                的首页开始浏览。各板块之间没有冗余跳转，信息本身即是重点。
+                这里没有诱导点击的标语，只有一个站点本分地做着自己的事。
+            </p>
+            <div class="link-sentence">
+                ↳ 直接探索：<a href="https://site-h5-leyu.com.cn">乐鱼体育</a>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要简洁版 -->
+        <div class="faq-mini">
+            <h4>一些常见问题 · 简答</h4>
+            <div class="faq-item">
+                <strong>内容更新频率如何？</strong>
+                <p>依赛季节奏与信息变动调整，不过分追求日更，更注重内容可用性和准确性。</p>
+            </div>
+            <div class="faq-item">
+                <strong>是否收费或需要注册？</strong>
+                <p>目前大多数浏览与功能都不需要额外付费或强制注册，以公开信息展示为主。</p>
+            </div>
+            <div class="faq-item">
+                <strong>移动端体验怎么样？</strong>
+                <p>页面针对手机与平板做了基本适配，卡片和导航均响应缩放，阅读不费力。</p>
+            </div>
+            <hr>
+            <p style="font-size:0.93rem; color:#5a5550;">
+                以上摘要基于站点当前结构，更详细的内容还请自行体验。
+            </p>
+        </div>
+
+        <footer>
+            <span>站点 · <a href="https://site-h5-leyu.com.cn">乐鱼体育</a></span>
+            <span style="margin:0 0.6rem;">·</span>
+            <span>信息卡片式介绍 · 版本 2025</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>
