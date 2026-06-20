@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故事的开端 · 皇冠体育</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      background-color: #f4f1eb;
+      color: #2c2b2a;
+    }
+    .hero {
+      background: linear-gradient(145deg, #111618 0%, #202426 100%);
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      color: #e8e3da;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 120%;
+      background: radial-gradient(circle at 30% 40%, rgba(200, 170, 110, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(to top, #111618, transparent);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 350;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      color: #ece7dd;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .hero .opening-line {
+      font-size: 1.15rem;
+      color: #c5bcad;
+      max-width: 580px;
+      margin: 0 auto 2.2rem auto;
+      line-height: 1.8;
+      border-left: 2px solid #b7a582;
+      padding-left: 1.2rem;
+      font-style: normal;
+      text-align: left;
+    }
+    .hero .soft-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.6rem 1.8rem;
+      border: 1px solid rgba(200, 180, 140, 0.35);
+      border-radius: 40px;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: #d6cfc0;
+      background: rgba(20, 22, 24, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+    .main-section {
+      background: #faf8f3;
+      padding: 4rem 0 3rem;
+    }
+    .intro-block {
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+    .intro-block p {
+      font-size: 1.08rem;
+      color: #3c3a36;
+      margin-bottom: 1.8rem;
+      text-indent: 2em;
+    }
+    .intro-block .pull-quote {
+      text-indent: 0;
+      font-size: 1.1rem;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      background: #efebe2;
+      border-radius: 24px 8px 24px 8px;
+      color: #2f2c27;
+      border-left: 6px solid #b7a582;
+      font-style: normal;
+      line-height: 1.75;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem 1.5rem;
+      margin: 3rem 0 4rem;
+    }
+    .feature-card {
+      background: #ffffff;
+      padding: 2rem 1.5rem 1.8rem;
+      border-radius: 28px 12px 28px 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+      border: 1px solid #ece6db;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.06);
+      border-color: #cdc0a8;
+    }
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.8rem;
+      color: #2e2b27;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .feature-card h3 span {
+      font-weight: 300;
+      color: #b7a582;
+      font-size: 1.4rem;
+    }
+    .feature-card p {
+      font-size: 0.97rem;
+      color: #4e4a43;
+      line-height: 1.7;
+    }
+    .scene-note {
+      background: #f4f0e8;
+      padding: 3rem 2rem;
+      border-radius: 48px 16px 48px 16px;
+      margin: 2rem 0 3.5rem;
+      text-align: center;
+    }
+    .scene-note h2 {
+      font-weight: 380;
+      font-size: 1.7rem;
+      letter-spacing: 0.03em;
+      color: #2c2924;
+      margin-bottom: 1.2rem;
+    }
+    .scene-note p {
+      max-width: 680px;
+      margin: 0 auto 1rem;
+      color: #48443d;
+      font-size: 1rem;
+    }
+    .faq-mini {
+      border-top: 1px solid #dcd5c8;
+      padding: 3rem 0 1.5rem;
+    }
+    .faq-mini h3 {
+      font-weight: 450;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #3a3630;
+      letter-spacing: 0.02em;
+    }
+    .faq-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed #d5cdbe;
+    }
+    .faq-item strong {
+      font-weight: 500;
+      color: #2f2b25;
+    }
+    .faq-item p {
+      margin: 0.3rem 0 0 1.2rem;
+      color: #5a554b;
+      font-size: 0.96rem;
+    }
+    .closing-block {
+      background: #faf8f3;
+      padding: 2.8rem 0 4rem;
+      text-align: center;
+    }
+    .closing-block p {
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      color: #4b473f;
+      font-size: 1.03rem;
+      line-height: 1.8;
+    }
+    .closing-block .link-sentence {
+      font-size: 1.04rem;
+      background: #f4efe6;
+      display: inline-block;
+      padding: 1.2rem 2.8rem;
+      border-radius: 60px;
+      margin-top: 1.2rem;
+      border: 1px solid #d2caba;
+    }
+    a {
+      color: #9b7f5a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s, color 0.2s;
+      font-weight: 450;
+    }
+    a:hover {
+      color: #5f4b30;
+      border-bottom-color: #b7a582;
+    }
+    .footer {
+      background: #1d1f1e;
+      color: #9b968b;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 50vh;
+        padding: 3rem 1.5rem;
+      }
+      .hero .opening-line {
+        font-size: 1rem;
+        padding-left: 0.9rem;
+      }
+      .features-grid {
+        gap: 1.2rem;
+      }
+      .intro-block p {
+        font-size: 1rem;
+      }
+      .scene-note {
+        padding: 2rem 1.2rem;
+      }
+      .closing-block .link-sentence {
+        padding: 1rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>一种节奏，一种静力</h1>
+      <div class="opening-line">
+        有些名字自带一段叙事。不是因为它们喧哗，而是因为它们像一片稳定的林地，在时间的风里始终有轮廓。关于 <a href="https://homes-crownsports.com" style="border-bottom: 1px solid #b7a582; color: #e0d4bf;">皇冠体育</a>，也许可以这样讲起。
+      </div>
+      <div class="soft-tag">—— 从一处安静的注视开始</div>
+    </div>
+  </section>
+
+  <section class="main-section">
+    <div class="container">
+      <div class="intro-block">
+        <p>许多事物被记住，不是因为它们变化得最快，而是因为它们沉淀了一种属于自己的步调。在过去的几年里，一个名字逐渐在对话与书架之间生长——从零散的好奇，到一种日常的参照。它没有急于宣告自己，而是像一棵树的年轮，一圈一圈地找到了位置。</p>
+        <div class="pull-quote">
+          “它不是一个突然的惊叹号，而是一个温和的逗号——让人想要停一停，往里看一看。”
+        </div>
+        <p>从最初的一小片关注，到后来更多目光的汇聚，这个过程并不戏剧化。它更像是一场安静的接力：一个人分享，另一个人接过，再传给下一个人。如今，围绕着这个名字，已经形成了一种不急不躁的生态——有对话，有记录，也有一种持续的在场感。</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3><span>✦</span> 自然的沉淀</h3>
+          <p>不是刻意搭建的叙事，而是像河床被水流慢慢塑造——每一次更新、每一次调整，都带着对细节的在意，而非对速度的追求。</p>
+        </div>
+        <div class="feature-card">
+          <h3><span>✦</span> 克制的界面</h3>
+          <p>没有多余的装饰，也不制造紧迫感。结构清晰，留白得体，让内容本身成为主角，而不是被按钮和弹窗推着走。</p>
+        </div>
+        <div class="feature-card">
+          <h3><span>✦</span> 持续的对话</h3>
+          <p>它更像一个开放的房间，而不是一条单行道。人们可以停留、观察，也可以在合适的时刻加入交谈，而不必担心被打扰。</p>
+        </div>
+        <div class="feature-card">
+          <h3><span>✦</span> 低调的存在</h3>
+          <p>不需要大声宣告自己的位置，那些真正愿意寻找的人，总会顺着线索找到它。安静也是一种信号。</p>
+        </div>
+      </div>
+
+      <div class="scene-note">
+        <h2>某个下午的场景</h2>
+        <p>一个朋友说起他最近常常打开的页面。他说，那里没有催促你做什么的声音，也没有闪烁的倒计时。页面很安静，像一本翻到一半的书放在桌上。他喜欢那种感觉——不是被吸引，而是自己选择留下来。<br>
+        我问他那个页面叫什么。他想了想，说：就是那个名字，<a href="https://homes-crownsports.com">皇冠体育</a>。他说得很自然，仿佛那已经是一个共同的指代。</p>
+      </div>
+
+      <div class="faq-mini">
+        <h3>一些常被提起的问题</h3>
+        <div class="faq-item">
+          <strong>是什么让这个地方不同于其他的？</strong>
+          <p>不在于功能的多与少，而在于一种整体的气质——它没有试图成为所有人的答案，而是诚实地做自己。</p>
+        </div>
+        <div class="faq-item">
+          <strong>为什么越来越多人提起它？</strong>
+          <p>可能是因为它提供了一种稀缺的东西：不被打扰的体验，以及一种稳定的连续性。人们会被那种不过度修饰的真实感吸引。</p>
+        </div>
+        <div class="faq-item">
+          <strong>我应该从哪里开始了解？</strong>
+          <p>最直接的方式就是顺着它的名字过去，打开那个页面，然后自己待一会。不需要太多准备，也不需要预设期待。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-block">
+    <div class="container">
+      <p>故事还没有结束，它只是到了一个自然的停顿处。<br>
+      如果你愿意，可以沿着线索自己走过去看看。</p>
+      <div class="link-sentence">
+        在某个安静的间隙，你也许会遇见 <a href="https://homes-crownsports.com">皇冠体育</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    并非寻找答案，而是感受一种在场的方式
+  </footer>
+</body>
+</html>
